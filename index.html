@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavor     Find - Discover Amazing Recipes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-utensils"></i> FlavorFind</h1>
+                <p class="subtitle">Discover delicious recipes from around the world</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-card">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search for recipes (e.g., pasta, chicken, vegetarian)...">
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label for="dietFilter"><i class="fas fa-leaf"></i> Diet</label>
+                        <select id="dietFilter">
+                            <option value="">Any Diet</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="gluten-free">Gluten Free</option>
+                            <option value="dairy-free">Dairy Free</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="cuisineFilter"><i class="fas fa-globe"></i> Cuisine</label>
+                        <select id="cuisineFilter">
+                            <option value="">Any Cuisine</option>
+                            <option value="italian">Italian</option>
+                            <option value="mexican">Mexican</option>
+                            <option value="asian">Asian</option>
+                            <option value="mediterranean">Mediterranean</option>
+                            <option value="american">American</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="mealTypeFilter"><i class="fas fa-utensil-spoon"></i> Meal Type</label>
+                        <select id="mealTypeFilter">
+                            <option value="">Any Meal</option>
+                            <option value="main course">Main Course</option>
+                            <option value="side dish">Side Dish</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="appetizer">Appetizer</option>
+                            <option value="salad">Salad</option>
+                            <option value="breakfast">Breakfast</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Stats -->
+        <section class="results-stats">
+            <div class="stats-info">
+                <h3 id="resultsCount">Search for recipes to get started</h3>
+                <div class="active-filters" id="activeFilters"></div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section class="favorites-section" id="favoritesSection" style="display: none;">
+            <div class="favorites-header">
+                <h2><i class="fas fa-heart"></i> Your Favorite Recipes</h2>
+                <button class="clear-favorites-btn" onclick="recipeFinder.clearFavorites()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            <div class="favorites-container" id="favoritesContainer">
+                <!-- Favorites will be displayed here -->
+            </div>
+        </section>
+
+        <!-- Recipes Grid -->
+        <section class="recipes-section">
+            <div class="recipes-container" id="recipesContainer">
+                <div class="welcome-state">
+                    <i class="fas fa-mortar-pestle"></i>
+                    <h2>Ready to Cook Something Amazing?</h2>
+                    <p>Search for recipes by ingredient, cuisine, or dietary preference</p>
+                    <div class="suggestions">
+                        <span class="suggestion-tag" data-search="pasta">Pasta</span>
+                        <span class="suggestion-tag" data-search="chicken">Chicken</span>
+                        <span class="suggestion-tag" data-search="chocolate">Chocolate</span>
+                        <span class="suggestion-tag" data-search="salad">Salad</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Finding delicious recipes...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Recipe Not Found</h3>
+            <p id="errorText">Unable to load recipes. Please try again.</p>
+            <button onclick="hideError()">Try Again</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with <i class="fas fa-heart"></i> by John Kapita</p>
+            <p class="tech-stack">HTML5 • CSS3 • JavaScript • Spoonacular API</p>
+        </footer>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalRecipeTitle">Recipe Details</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalRecipeContent">
+                <!-- Recipe details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
